@@ -155,6 +155,39 @@ const locations = defineCollection({
     heroAlt: z.string(),
 
     intro: z.string(),
+    /** Optional callout of city-specific service pages, rendered under the intro. */
+    serviceGuides: z
+      .object({
+        heading: z.string(),
+        intro: z.string(),
+        items: z.array(
+          z.object({
+            title: z.string(),
+            href: z.string(),
+            description: z.string(),
+          })
+        ),
+      })
+      .optional(),
+    /** Optional CTA labels for service cards that link to a city combo page. */
+    serviceCardCtas: z
+      .array(
+        z.object({
+          service: z.string(),
+          label: z.string(),
+        })
+      )
+      .default([]),
+    /** Optional extra editorial section rendered after the services grid. */
+    localTopic: z
+      .object({
+        heading: z.string(),
+        body: z.string(),
+        listHeading: z.string().optional(),
+        items: z.array(z.string()).optional(),
+        closing: z.string().optional(),
+      })
+      .optional(),
     whyHere: z
       .object({
         heading: z.string(),
