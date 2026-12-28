@@ -12,6 +12,44 @@ heroAlt: "Snyder's bucket truck extended over a residential home at dusk."
 intro: |
   Frederick is a tree town — from the old hardwoods around Baker Park and Carroll Creek to the young canopies in newer developments like Spring Ridge, Worman's Mill, and Urbana. Snyder's Outdoor Solutions runs from Williamsport east on I-70 to Frederick and the surrounding county regularly. Same crew, same flat-rate pricing, same licensed-and-insured work you'd get if we were based around the corner.
 
+serviceGuides:
+  heading: "Dedicated Frederick, MD Service Guides"
+  intro: "Looking for a specific service in Frederick or Frederick County? Jump straight to the full local breakdown:"
+  items:
+    - title: "Tree Removal in Frederick, MD"
+      href: "/tree-services/tree-removal/frederick-md"
+      description: "Full residential removals, site protection, wood and brush haul-off, and Frederick City/County permit notes."
+    - title: "Stump Grinding in Frederick, MD"
+      href: "/tree-services/stump-grinding/frederick-md"
+      description: "Below-grade grinding (typically 6–8 inches deep depending on stump size), 811 utility locates, and chip removal included."
+    - title: "Emergency Tree Removal in Frederick, MD"
+      href: "/tree-services/emergency-tree-removal/frederick-md"
+      description: "24/7 response for trees on a house, garage, car, or blocking a driveway, plus power-line safety steps."
+
+serviceCardCtas:
+  - service: tree-removal
+    label: "View Tree Removal in Frederick, MD →"
+  - service: emergency-tree-removal
+    label: "View 24/7 Emergency Tree Removal in Frederick, MD →"
+  - service: stump-grinding
+    label: "View Stump Grinding in Frederick, MD →"
+
+localTopic:
+  heading: "Tree Trimming, Pruning, and Tree Care in Frederick, MD"
+  body: |
+    Healthy trees in Frederick need proper cuts, not topping. Snyder's Outdoor Solutions provides residential tree trimming and pruning across Frederick and Frederick County — from mature hardwoods near Baker Park and Downtown Frederick to growing shade trees in Spring Ridge, Worman's Mill, Clover Hill, Ballenger Creek, Urbana, and Walkersville.
+
+    If you're searching for an arborist or tree care crew in Frederick to evaluate a tree's health, clear limbs off a roof, or tell you honestly whether a tree can be saved or needs to come down, Dustin Snyder walks the property with you during a free on-site estimate and explains the plan before any cutting starts.
+  listHeading: "What our Frederick trimming and pruning visits cover"
+  items:
+    - "**Deadwood and broken limb removal** to clear hazardous branches before wind or winter ice brings them down."
+    - "**House, roof, and driveway clearance** to stop limbs from rubbing shingles, siding, gutters, and walkways."
+    - "**Structural pruning** for younger trees to fix crossing limbs and weak forks early."
+    - "**Crown thinning** to open the canopy, improve light, and reduce wind load on large trees."
+    - "**Full cleanup** with all branches chipped or hauled away and the yard blown clean before we leave."
+  closing: |
+    We never top trees, and we aim to keep pruning cuts clean and proportionate so the tree heals well and stays healthy long term. For a full look at our pruning standards and process across the Tri-State area, see our [tree trimming and pruning service page](/tree-services/tree-trimming-pruning). If an inspection shows a tree is too damaged or decayed to save safely, we'll walk you through options on our [Tree Removal in Frederick, MD](/tree-services/tree-removal/frederick-md) page.
+
 whyHere:
   heading: "Why Frederick Homeowners Choose Snyder's"
   body: |
@@ -65,6 +103,10 @@ faqs:
     answer: "On a tree removal, logs, limbs, and brush are hauled away and the yard is cleaned up. The stump stays unless you add stump grinding. Grinding is usually 6 to 8 inches below the surface depending on stump size. Each stump is priced separately, chip removal is included, and we call 811 before grinding. Contact Dustin about a multi-stump discount. See [stump grinding in Frederick, MD](/tree-services/stump-grinding/frederick-md)."
   - question: "How do I get a free estimate in Frederick?"
     answer: "Call (301) 288-1677 or use the contact form. Estimates are free and on-site. We look at the tree or stump and quote the work before we start. For a tree on a home, car, or driveway, call anytime for [emergency tree removal in Frederick, MD](/tree-services/emergency-tree-removal/frederick-md)."
+  - question: "When is the best time for tree trimming and pruning in Frederick, MD?"
+    answer: "Most deciduous trees prune best in late winter through early spring before leaf-out, when branch structure is easy to see and insect or disease pressure is low. Oaks should only be pruned in late fall or winter to avoid oak wilt. Dead, broken, or rubbing limbs can be removed any time of year."
+  - question: "Can you tell me if my Frederick tree needs pruning or full removal?"
+    answer: "Yes. Call (301) 288-1677 or use the contact form to schedule a free on-site assessment in Frederick or Frederick County. We look at the canopy, trunk, root flare, and nearby structures, then give you a straightforward recommendation and a flat-rate quote before any work starts. If a tree is in a historic district, along a street, or under an HOA, check with the City of Frederick, Frederick County, or your HOA on local rules."
 
 externalLink:
   url: "https://cityoffrederickmd.gov/"
