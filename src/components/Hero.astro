@@ -58,6 +58,8 @@ const heightClass = {
 }[variant];
 
 // Pre-process mobile + desktop image sources for the <picture> element below.
+// Mobile uses tighter WebP compression and a 768px cap so phones do not download
+// the desktop 1920w fallback (the previous LCP bottleneck).
 const desktopImg = heroImage
   ? await getImage({
       src: heroImage,
@@ -70,11 +72,25 @@ const desktopImg = heroImage
 const mobileImg = heroImageMobile
   ? await getImage({
       src: heroImageMobile,
-      widths: [480, 720, 900],
+      widths: [480, 640, 768],
       sizes: '100vw',
       format: 'webp',
+      quality: 60,
     })
   : null;
+
+function pickSrc(
+  image: { src: string; srcSet: { values: Array<{ url: string; descriptor?: string }> } },
+  preferredWidth: number
+) {
+  const match = image.srcSet.values.find((value) => value.descriptor === `${preferredWidth}w`);
+  return match?.url ?? image.src;
+}
+
+const desktopSrc = desktopImg ? pickSrc(desktopImg, 1280) : '';
+const mobileSrc = mobileImg ? pickSrc(mobileImg, 640) : '';
+const fallbackImg = mobileImg ?? desktopImg;
+const fallbackSrc = mobileImg ? mobileSrc : desktopSrc;
 
 const isEmergency = variant === 'emergency';
 ---
@@ -87,19 +103,24 @@ const isEmergency = variant === 'emergency';
   ]}
   data-track-location="hero"
 >
-  {/* Background photo (when provided). Mobile gets a portrait crop via <picture>. */}
-  {hasImage && desktopImg && (
+  {/* Background photo (when provided). Mobile img src avoids the desktop fallback download. */}
+  {hasImage && desktopImg && fallbackImg && (
     <picture>
       {mobileImg && (
-        <source media="(max-width: 767px)" srcset={mobileImg.srcSet.attribute} sizes="100vw" />
+        <source
+          media="(min-width: 768px)"
+          srcset={desktopImg.srcSet.attribute}
+          sizes="100vw"
+          type="image/webp"
+        />
       )}
       <img
-        src={desktopImg.src}
-        srcset={desktopImg.srcSet.attribute}
+        src={fallbackSrc}
+        srcset={fallbackImg.srcSet.attribute}
         sizes="100vw"
         alt={heroAlt}
-        width={desktopImg.attributes.width}
-        height={desktopImg.attributes.height}
+        width={fallbackImg.attributes.width}
+        height={fallbackImg.attributes.height}
         loading="eager"
         fetchpriority="high"
         class="absolute inset-0 w-full h-full object-cover -z-20"
