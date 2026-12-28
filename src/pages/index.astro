@@ -10,10 +10,12 @@ import { serviceCityIcon, serviceCityLinks } from '../lib/serviceCityLinks';
 import heroImage from '../assets/images/hero-home.jpg';
 import heroImageMobile from '../assets/images/hero-home-mobile.jpg';
 import emergencyBandImage from '../assets/images/hero-storm.jpg';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { phoneTel } from '../lib/nap';
 import Reviews from '../components/Reviews.astro';
 import { getReviews } from '../sanity/lib/queries';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import FAQSchema from '../components/schema/FAQSchema.astro';
 
 // Static in production; server-rendered only in the visual-editing preview build.
 export const prerender = import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED !== 'true';
@@ -51,13 +53,85 @@ const orderedLocations = locationOrder
 
 const pageURL = new URL(Astro.url.pathname, Astro.site).toString();
 const reviews = await getReviews();
+
+const faqs = [
+  {
+    question: "Where does Snyder's Outdoor Solutions provide tree service?",
+    answer:
+      "Based in Williamsport, MD, just south of Hagerstown, Snyder's Outdoor Solutions serves homeowners across Maryland, Pennsylvania, and West Virginia, including Hagerstown, Frederick, Williamsport, Greencastle, Waynesboro, and Martinsburg.",
+  },
+  {
+    question: 'What tree services do you offer?',
+    answer:
+      'We handle tree removal, 24/7 emergency tree removal, storm damage cleanup, tree trimming and pruning, stump grinding, and lot and land clearing.',
+  },
+  {
+    question: 'How does your stump grinding service work?',
+    answer:
+      'We typically grind stumps about 6 to 8 inches below the surface depending on stump size, and chip cleanup and haul-off are included. Pricing is per stump, and Dustin handles multi-stump discounts during your free estimate.',
+  },
+  {
+    question: 'Are you insured, and do I need a permit for tree removal?',
+    answer:
+      "Yes, Snyder's Outdoor Solutions is insured. Permit rules vary by town and neighborhood, so check with your city, county, or HOA before scheduled tree removal.",
+  },
+  {
+    question: 'How do I request a free estimate or 24/7 emergency help?',
+    answer:
+      'Call (301) 288-1677 or request a free estimate on our contact page. For downed trees or storm damage, we offer 24/7 emergency response.',
+  },
+];
+
+const mobileHeroPreload = await getImage({
+  src: heroImageMobile,
+  widths: [480, 640, 768],
+  sizes: '100vw',
+  format: 'webp',
+  quality: 60,
+});
+const desktopHeroPreload = await getImage({
+  src: heroImage,
+  widths: [768, 1280, 1920],
+  sizes: '100vw',
+  format: 'webp',
+});
+const mobileHeroHref =
+  mobileHeroPreload.srcSet.values.find((value) => value.descriptor === '640w')?.url ??
+  mobileHeroPreload.src;
+const desktopHeroHref =
+  desktopHeroPreload.srcSet.values.find((value) => value.descriptor === '1280w')?.url ??
+  desktopHeroPreload.src;
 ---
 
 <BaseLayout
-  title="Snyder's Outdoor Solutions | Tree Service in Washington County, MD"
-  description="Licensed, insured tree service based in Williamsport, MD. Tree removal, 24/7 emergency response, trimming, stump grinding, and land clearing. Free estimates."
+  title="Snyder's Outdoor Solutions | Tree Service in Hagerstown, MD"
+  description="Tree removal, 24/7 emergency service, trimming, and stump grinding in Hagerstown, Frederick, and nearby MD, PA, and WV towns. Call for a free estimate."
   canonical={pageURL}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href={mobileHeroHref}
+    imagesrcset={mobileHeroPreload.srcSet.attribute}
+    imagesizes="100vw"
+    media="(max-width: 767px)"
+    fetchpriority="high"
+  />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href={desktopHeroHref}
+    imagesrcset={desktopHeroPreload.srcSet.attribute}
+    imagesizes="100vw"
+    media="(min-width: 768px)"
+    fetchpriority="high"
+  />
+  <FAQSchema slot="head" faqs={faqs} />
+
   <Hero
     eyebrow="Williamsport · Hagerstown · Greencastle · Waynesboro · Frederick · Martinsburg"
     eyebrowIcon="location"
@@ -331,6 +405,8 @@ const reviews = await getReviews();
       </div>
     </div>
   </section>
+
+  <FAQAccordion faqs={faqs} />
 
   <CTABar
     headline="Ready for tree work? Call Snyder's today."
